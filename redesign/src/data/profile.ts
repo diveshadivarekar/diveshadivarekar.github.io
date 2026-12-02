@@ -12,7 +12,7 @@ export const email = 'diveshadivarekar09@gmail.com';
 export const resume = '/Divesh-Adivarekar-Resume.pdf';
 export const patentUrl = 'https://lnkd.in/p/drrfM6ri';
 /** Shown in the Home and Contact headers. Set to '' to hide. */
-export const availability = 'Graduating June 2027 · Looking for AI and full-stack roles';
+export const availability = 'Graduating June 2027 · Open to software, AI, cloud and IoT roles';
 
 export const social = [
   { href: 'https://github.com/diveshadivarekar', label: 'GitHub' },
@@ -102,7 +102,6 @@ export const intellectualProperty = [
   },
   { status: 'Copyright registered', when: 'Government of India', title: 'Deepfake Detection Hub: AI-powered media and fake news authentication' },
   { status: 'Patent in process', when: '', title: 'Automated multi-modal assessment system' },
-  { status: 'Trademark in process', when: '', title: 'One trademark application' },
 ];
 
 export const leadership = [

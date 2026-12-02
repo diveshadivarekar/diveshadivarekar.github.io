@@ -37,8 +37,8 @@ const LONG = 160;
   <section class="section" aria-labelledby="certificates">
     <div class="wrap">
       <h2 id="certificates" class="section-title">Certificates</h2>
-      <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {Object.values(certificates).map((c) => <li><CertificateCard certificate={c} /></li>)}
+      <ul class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {[certificates.nvidia, certificates.dolphin, certificates.codeClash, certificates.jspmMerit].map((c) => <li><CertificateCard certificate={c} /></li>)}
       </ul>
     </div>
   </section>

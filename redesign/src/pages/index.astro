@@ -9,14 +9,16 @@ import SkillList from '../components/SkillList.astro';
 import CallToAction from '../components/CallToAction.astro';
 import Statement from '../components/Statement.astro';
 import Wall from '../components/Wall.astro';
+import Domains from '../components/Domains.astro';
+import AchieverrProducts from '../components/AchieverrProducts.astro';
 import GitHubActivity from '../components/GitHubActivity.astro';
 import { featuredStudies } from '../data/caseStudies';
 import { availability, resume, social, stats } from '../data/profile';
 ---
 
 <Base
-  title="Divesh Adivarekar | AI Engineer and Full-Stack Developer"
-  description="AI & Data Science undergraduate in Pune building LLM agents, RAG pipelines and production backends. Three internships, a granted patent and national hackathon wins."
+  title="Divesh Adivarekar | AI, Full-Stack, IoT and Cloud Developer"
+  description="AI & Data Science undergraduate in Pune working across AI, full-stack web, apps, IoT and cloud. Three internships, a granted patent and national hackathon results."
 >
   <div class="hero-bg">
     <section class="wrap grid items-center gap-14 py-14 sm:py-20 lg:grid-cols-[1.15fr_1fr]">
@@ -25,11 +27,11 @@ import { availability, resume, social, stats } from '../data/profile';
           <p class="badge gap-2"><span class="size-2 shrink-0 rounded-full bg-emerald-500" aria-hidden="true"></span>{availability}</p>
         )}
         <h1 class="mt-6 text-4xl font-bold sm:text-6xl">
-          I build <span class="gradient-text">AI agents</span> and the backends that run them.
+          I build <span class="gradient-text">software</span> across AI, web, IoT and cloud.
         </h1>
         <p class="mt-6 max-w-xl text-lg text-muted">
-          I’m Divesh Adivarekar, an AI &amp; Data Science undergraduate in Pune working on LLM agents, RAG pipelines and
-          production backends. I’m currently an intern at Achieverr AI.
+          I’m Divesh Adivarekar, an AI &amp; Data Science undergraduate in Pune. I work on full-stack applications, LLM
+          agents and backends, with experience in embedded systems and cloud tools. I’m currently an intern at Achieverr AI.
         </p>
         <div class="mt-8 flex flex-wrap gap-3">
           <a class="btn btn-primary" href="#projects">See my projects</a>
@@ -44,21 +46,24 @@ import { availability, resume, social, stats } from '../data/profile';
     </section>
 
     <section class="wrap pb-16" aria-label="At a glance">
-      <dl class="glass grid grid-cols-2 gap-px overflow-hidden rounded-3xl lg:grid-cols-4">
+      <ul class="glass grid grid-cols-2 gap-px overflow-hidden rounded-3xl lg:grid-cols-4">
         {stats.map((s) => (
-          <div class="flex flex-col bg-surface/70 p-5 sm:p-7">
-            <dt class="order-2 mt-1 text-sm text-muted">{s.label}</dt>
-            <dd class="gradient-text font-display text-3xl font-bold sm:text-4xl">{s.value}</dd>
-          </div>
+          <li class="bg-surface/70 p-5 sm:p-7">
+            <p class="gradient-text font-display text-3xl font-bold sm:text-4xl">{s.value}</p>
+            <p class="mt-1 text-sm text-muted">{s.label}</p>
+          </li>
         ))}
-      </dl>
-      <p class="mt-6 text-center text-sm text-muted">
-        <strong class="text-text">Winner,</strong> Code for Bharat (Microsoft) ·
-        <strong class="text-text">Grand Finalist (Top 5),</strong> Smart India Hackathon 2025 ·
-        <strong class="text-text">Top 2,</strong> Lenovo LEAP Hackathon 2026
-      </p>
+      </ul>
     </section>
   </div>
+
+  <section class="section" aria-labelledby="domains">
+    <div class="wrap">
+      <p class="eyebrow">Domains</p>
+      <h2 id="domains" class="section-title">What I work on</h2>
+      <Domains />
+    </div>
+  </section>
 
   <Statement />
   <Wall />
@@ -74,6 +79,8 @@ import { availability, resume, social, stats } from '../data/profile';
     </div>
   </section>
 
+  <AchieverrProducts />
+
   <section class="section" aria-labelledby="experience">
     <div class="wrap">
       <p class="eyebrow">Experience</p>
@@ -86,7 +93,7 @@ import { availability, resume, social, stats } from '../data/profile';
     <div class="wrap">
       <p class="eyebrow">Recognition</p>
       <h2 id="awards" class="section-title">Hackathons and awards</h2>
-      <Awards />
+      <Awards photos={false} />
       <p class="mt-8"><a class="link" href="/achievements.html">Full timeline and certificates →</a></p>
     </div>
   </section>

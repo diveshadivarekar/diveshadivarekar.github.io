@@ -4,6 +4,7 @@ import CaseStudy from '../components/CaseStudy.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import FilterBar from '../components/FilterBar.astro';
 import CallToAction from '../components/CallToAction.astro';
+import AchieverrProducts from '../components/AchieverrProducts.astro';
 import GitHubActivity from '../components/GitHubActivity.astro';
 import { caseStudies } from '../data/caseStudies';
 import { projects, categories } from '../data/projects';
@@ -35,6 +36,8 @@ const filters = [
   <div class="wrap space-y-8 pb-16">
     {caseStudies.map((study, i) => <CaseStudy study={study} flip={i % 2 === 1} as="h2" />)}
   </div>
+
+  <AchieverrProducts />
 
   <section class="section" aria-labelledby="more">
     <div class="wrap">

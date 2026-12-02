@@ -58,8 +58,17 @@ ${listed.map((path) => `  <url><loc>${site}${path}</loc><lastmod>${today}</lastm
 `,
 );
 
-// Link check for the new pages.
+// External links on the new pages open in a new tab.
 const built = ['index.html', 'work.html', 'achievements.html', 'about.html', 'contact.html', '404.html'];
+for (const page of built) {
+  const path = join(dist, page);
+  const html = readFileSync(path, 'utf8').replace(/<a\b[^>]*?\shref="https?:\/\/[^"]*"[^>]*>/g, (tag) =>
+    tag.includes('target=') || tag.includes(`href="${site}`) ? tag : tag.replace(/^<a/, '<a target="_blank" rel="noopener noreferrer"'),
+  );
+  writeFileSync(path, html);
+}
+
+// Link check for the new pages.
 const broken = [];
 for (const page of built) {
   const html = readFileSync(join(dist, page), 'utf8');

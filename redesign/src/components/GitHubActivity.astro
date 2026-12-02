@@ -40,17 +40,19 @@ for (const c of cells.filter((c) => c.date.endsWith('-01'))) {
   months.push({ week: c.week, label: format(c.date, { month: 'short' }) });
 }
 
-const languageTotal = repos.languages.reduce((sum, l) => sum + l.repos, 0);
+// "Other" covers forks and repositories without a detected language, so the counts add up.
+const listed = repos.languages.reduce((sum, l) => sum + l.repos, 0);
+const languages = [...repos.languages, { name: 'Other', repos: repos.publicRepos - listed }].filter((l) => l.repos > 0);
 ---
 
-<dl class="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
+<ul class="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
   {stats.map((s) => (
-    <div class="reveal flex flex-col rounded-2xl border border-line bg-surface p-5">
-      <dt class="order-2 mt-1 text-sm text-muted">{s.label}</dt>
-      <dd class="gradient-text font-display text-3xl font-bold sm:text-4xl">{s.value}</dd>
-    </div>
+    <li class="reveal rounded-2xl border border-line bg-surface p-5">
+      <p class="gradient-text font-display text-3xl font-bold sm:text-4xl">{s.value}</p>
+      <p class="mt-1 text-sm text-muted">{s.label}</p>
+    </li>
   ))}
-</dl>
+</ul>
 
 <figure class="mt-4 rounded-2xl border border-line bg-surface p-5 sm:p-7">
   <div id="contribution-scroll" class="overflow-x-auto pb-2" tabindex="0" role="region" aria-label="Contribution graph, scrolls sideways on small screens">
@@ -66,7 +68,7 @@ const languageTotal = repos.languages.reduce((sum, l) => sum + l.repos, 0);
   </div>
   <figcaption class="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs text-muted">
     <span>Public GitHub activity, saved {format(updated, { day: 'numeric', month: 'short', year: 'numeric' })}</span>
-    <span class="contributions flex items-center gap-1.5">
+    <span class="contributions flex items-center gap-1.5" role="img" aria-label="Colour scale from fewer to more contributions">
       Less
       {[0, 1, 2, 3, 4].map((level) => <svg width="12" height="12" aria-hidden="true"><rect width="12" height="12" rx="3" data-level={level} /></svg>)}
       More
@@ -76,15 +78,16 @@ const languageTotal = repos.languages.reduce((sum, l) => sum + l.repos, 0);
 
 <div class="mt-4 rounded-2xl border border-line bg-surface p-5 sm:p-7">
   <h3 class="text-lg font-semibold">Main language of my repositories</h3>
+  <p class="mt-1 text-sm text-muted">Other includes forks and repositories with no detected language.</p>
   <ul class="mt-5 grid gap-x-10 gap-y-4 sm:grid-cols-2">
-    {repos.languages.map((l) => (
+    {languages.map((l) => (
       <li>
         <p class="flex items-center justify-between gap-3 text-sm">
           <span class="inline-flex items-center gap-2 font-medium"><TechLogo name={l.name} />{l.name}</span>
           <span class="tabular-nums text-muted">{l.repos} {l.repos === 1 ? 'repository' : 'repositories'}</span>
         </p>
         <div class="mt-1.5 h-2 overflow-hidden rounded-full bg-line" aria-hidden="true">
-          <div class="bar h-full rounded-full" style={`width:${(l.repos / languageTotal) * 100}%`}></div>
+          <div class="bar h-full rounded-full" style={`width:${(l.repos / repos.publicRepos) * 100}%`}></div>
         </div>
       </li>
     ))}

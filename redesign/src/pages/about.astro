@@ -5,6 +5,7 @@ import { Image } from 'astro:assets';
 import Proof from '../components/Proof.astro';
 import Experience from '../components/Experience.astro';
 import SkillList from '../components/SkillList.astro';
+import Domains from '../components/Domains.astro';
 import CallToAction from '../components/CallToAction.astro';
 import { certifications, education, leadership, resume } from '../data/profile';
 ---
@@ -19,8 +20,8 @@ import { certifications, education, leadership, resume } from '../data/profile';
         <h1 class="text-4xl font-bold sm:text-5xl">About me</h1>
         <div class="mt-6 max-w-2xl space-y-4 text-lg text-muted">
           <p>
-            I’m Divesh, an AI &amp; Data Science undergraduate from Pune. I specialise in LLM-driven automation, agent
-            architectures and RAG pipelines, and the backend systems around them.
+            I’m Divesh, an AI &amp; Data Science undergraduate from Pune. I work across AI, full-stack web, apps, embedded
+            systems and cloud, with a particular interest in LLM agents and the backends around them.
           </p>
           <p>
             I’ve learned by shipping: three internships, team leadership and a run of national hackathons, from first
@@ -35,6 +36,14 @@ import { certifications, education, leadership, resume } from '../data/profile';
       <Proof />
     </div>
   </div>
+
+  <section class="section" aria-labelledby="domains">
+    <div class="wrap">
+      <p class="eyebrow">Domains</p>
+      <h2 id="domains" class="section-title">What I work on</h2>
+      <Domains />
+    </div>
+  </section>
 
   <section class="section" aria-labelledby="education">
     <div class="wrap">

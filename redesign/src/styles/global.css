@@ -8,6 +8,7 @@
   --text: #14161c;
   --muted: #4d5261;
   --line: #dcdde3;
+  --field-line: #80848f;
   --accent: #3b3fd6;
   --accent-2: #0a7c86;
   --on-accent: #ffffff;
@@ -20,6 +21,7 @@
   --text: #eef0f6;
   --muted: #a7adbf;
   --line: #2a2f3d;
+  --field-line: #666f87;
   --accent: #9ea8ff;
   --accent-2: #4fd6d0;
   --on-accent: #0e1016;
@@ -31,6 +33,7 @@
   --color-text: var(--text);
   --color-muted: var(--muted);
   --color-line: var(--line);
+  --color-field-line: var(--field-line);
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
   --font-display: "Bricolage Grotesque Variable", ui-sans-serif, sans-serif;

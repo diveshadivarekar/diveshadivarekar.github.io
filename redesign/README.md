@@ -15,6 +15,7 @@ new pages, so links to documents and older pages work only after a build
 
 ## Where to edit
 
+- Domain cards ("What I work on"): `src/data/domains.ts`
 - CV details (stats, experience, education, awards, patents, skills): `src/data/profile.ts`
 - Major projects and their pictures: `src/data/caseStudies.ts`
 - Smaller projects: add to `../Json/work-data.json`; categories and summaries are in

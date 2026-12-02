@@ -10,7 +10,8 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// The home page is listed as "/", not "/index.html".
+const canonical = new URL(Astro.url.pathname.replace(/\/index(\.html)?$/, '/'), Astro.site).href;
 const shareImage = new URL('/og-image.png', Astro.site).href;
 const year = new Date().getFullYear();
 // Structured data that helps search engines identify the person behind the site.
@@ -20,6 +21,7 @@ const person = {
   name: 'Divesh Adivarekar',
   url: Astro.site?.href,
   jobTitle: 'AI and software development intern',
+  knowsAbout: ['Artificial intelligence', 'Full-stack web development', 'Mobile apps', 'Internet of Things', 'Cloud computing', 'Cybersecurity'],
   address: { '@type': 'PostalAddress', addressLocality: 'Pune', addressCountry: 'IN' },
   sameAs: social.map((s) => s.href),
 };
@@ -47,7 +49,12 @@ const nav = [
     <meta property="og:image" content={shareImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Divesh Adivarekar, AI and Data Science, Pune" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareImage} />
+    <meta name="twitter:image:alt" content="Divesh Adivarekar, AI and Data Science, Pune" />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

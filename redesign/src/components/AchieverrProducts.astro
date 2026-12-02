@@ -1,0 +1,41 @@
+---
+/** Products worked on at Achieverr AI. Descriptions follow what each public site says. */
+import { Image } from 'astro:assets';
+import logo from '../assets/logos/achieverr.png';
+
+const products = [
+  {
+    name: 'Atlas, AI career agent',
+    description: 'An agent that scans for jobs, applies to them and helps candidates prepare for interviews.',
+    href: 'https://achieverr.ai/',
+    host: 'achieverr.ai',
+  },
+  {
+    name: 'Achieverr AI interviews',
+    description: 'Role-specific AI interviews for hiring teams, with scored reports, recordings and integrity signals. A person makes the final decision.',
+    href: 'https://aicoach.achieverr.ai/',
+    host: 'aicoach.achieverr.ai',
+  },
+];
+---
+
+<section class="section" aria-labelledby="achieverr-products">
+  <div class="wrap">
+    <p class="eyebrow">In production</p>
+    <h2 id="achieverr-products" class="section-title">Products I’ve worked on at Achieverr AI</h2>
+    <ul class="mt-10 grid gap-5 md:grid-cols-2">
+      {products.map((p) => (
+        <li class="lift reveal flex flex-col rounded-2xl border border-line bg-surface p-6 sm:p-8">
+          <span class="flex h-20 w-32 items-center justify-center rounded-2xl border border-line bg-[#f3feff] p-2.5">
+            <Image src={logo} alt="" class="max-h-full w-auto object-contain" />
+          </span>
+          <h3 class="mt-5 text-2xl font-semibold">{p.name}</h3>
+          <p class="mt-2 text-muted">{p.description}</p>
+          <p class="mt-auto pt-5">
+            <a class="link" href={p.href}>Visit {p.host} →</a>
+          </p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
